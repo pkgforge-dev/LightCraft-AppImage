@@ -1,8 +1,8 @@
 diff --git a/crates/ui-egui/src/dialogs/updates_ui.rs b/crates/ui-egui/src/dialogs/updates_ui.rs
-index 27f7d0c..4e4d097 100644
+index a0f6908..72135ad 100644
 --- a/crates/ui-egui/src/dialogs/updates_ui.rs
 +++ b/crates/ui-egui/src/dialogs/updates_ui.rs
-@@ -47,8 +47,8 @@ impl Default for Runtime {
+@@ -53,8 +53,8 @@ impl Default for Runtime {
  impl LightcraftApp {
      /// Whether the app asks for a newer release when it starts (off until the desktop app turns it on).
      #[cfg(not(target_arch = "wasm32"))]
@@ -11,15 +11,19 @@ index 27f7d0c..4e4d097 100644
 +    pub fn set_startup_update_check(&mut self, _on: bool) {
 +        // The AppImage is updated by its own package manager; no check is ever asked for.
      }
- }
  
-@@ -65,21 +65,9 @@ pub(crate) fn blocks_input(app: &LightcraftApp) -> bool {
+     /// Starts the helper of a ready update, which installs it once the process has exited. Call it
+@@ -81,25 +81,9 @@ pub(crate) fn blocks_input(app: &LightcraftApp) -> bool {
      }
  }
  
 -pub(crate) fn check(app: &mut LightcraftApp) -> Result<Value, String> {
 -    #[cfg(not(target_arch = "wasm32"))]
 -    {
+-        if crate::channel::is_nightly() {
+-            // Also keeps a command-palette or shortcut invocation from asking the stable feed.
+-            return Err("LightCraft Nightly is updated by the ArtCraft Launcher".into());
+-        }
 -        app.updates_rt.check_requested = true;
 -        if let Some(ctx) = &app.updates_rt.repaint {
 -            ctx.request_repaint();
