@@ -1,8 +1,8 @@
 diff --git a/crates/ui-egui/src/dialogs/updates_ui.rs b/crates/ui-egui/src/dialogs/updates_ui.rs
-index a0f6908..72135ad 100644
+index 8f91259..f9c1b96 100644
 --- a/crates/ui-egui/src/dialogs/updates_ui.rs
 +++ b/crates/ui-egui/src/dialogs/updates_ui.rs
-@@ -53,8 +53,8 @@ impl Default for Runtime {
+@@ -93,8 +93,8 @@ impl Default for Runtime {
  impl LightcraftApp {
      /// Whether the app asks for a newer release when it starts (off until the desktop app turns it on).
      #[cfg(not(target_arch = "wasm32"))]
@@ -13,7 +13,7 @@ index a0f6908..72135ad 100644
      }
  
      /// Starts the helper of a ready update, which installs it once the process has exited. Call it
-@@ -81,25 +81,9 @@ pub(crate) fn blocks_input(app: &LightcraftApp) -> bool {
+@@ -130,25 +130,9 @@ pub(crate) fn blocks_input(app: &LightcraftApp) -> bool {
      }
  }
  
@@ -33,7 +33,7 @@ index a0f6908..72135ad 100644
 -    #[cfg(target_arch = "wasm32")]
 -    {
 -        app.updates_rt.manual_window_open = true;
--        app.updates_rt.status_message = Some("Update check is not supported in the web browser.".into());
+-        app.updates_rt.status_message = Some(crate::i18n::tr("Update check is not supported in the web browser.").into());
 -        Ok(Value::Null)
 -    }
 +pub(crate) fn check(_app: &mut LightcraftApp) -> Result<Value, String> {
